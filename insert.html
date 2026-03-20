@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Insert Mode Neovim - Cara memasuki dan bekerja dalam mode pengetikan. Pintasan untuk navigasi cepat dalam insert mode.">
+    <title>Insert Mode - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn active">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Insert Mode</span>
+        </div>
+
+        <section id="insert">
+            <div class="mode-header">
+                <h2>Insert Mode <span class="mode-indicator mode-insert">INSERT</span></h2>
+                <p>Mode untuk mengetik dan mengedit teks</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">i</span>
+                    </div>
+                    <div class="shortcut-desc">Insert mode (sebelum cursor)</div>
+                    <div class="shortcut-example">Masuk insert mode di posisi cursor saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">i</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor tetap di posisi yang sama</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks yang diketik muncul sebelum cursor</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">a</span>
+                    </div>
+                    <div class="shortcut-desc">Append mode (setelah cursor)</div>
+                    <div class="shortcut-example">Masuk insert mode setelah karakter saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">a</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor bergerak 1 karakter ke kanan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks yang diketik muncul setelah cursor</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">I</span>
+                    </div>
+                    <div class="shortcut-desc">Insert di awal baris</div>
+                    <div class="shortcut-example">Masuk insert mode di awal baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key shift">I</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor langsung pindah ke awal baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks muncul di posisi pertama non-whitespace</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">A</span>
+                    </div>
+                    <div class="shortcut-desc">Append di akhir baris</div>
+                    <div class="shortcut-example">Masuk insert mode di akhir baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key shift">A</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor langsung pindah ke akhir baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks muncul setelah karakter terakhir</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">o</span>
+                    </div>
+                    <div class="shortcut-desc">Open line below</div>
+                    <div class="shortcut-example">Buat baris baru di bawah dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">o</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris baru dibuat di bawah baris saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Langsung masuk Insert Mode di baris baru</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">O</span>
+                    </div>
+                    <div class="shortcut-desc">Open line above</div>
+                    <div class="shortcut-example">Buat baris baru di atas dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key shift">O</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris baru dibuat di atas baris saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Langsung masuk Insert Mode di baris baru</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">s</span>
+                    </div>
+                    <div class="shortcut-desc">Substitute karakter</div>
+                    <div class="shortcut-example">Hapus karakter di bawah cursor dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">s</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Karakter di bawah cursor terhapus</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Langsung masuk Insert Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">S</span>
+                    </div>
+                    <div class="shortcut-desc">Substitute baris</div>
+                    <div class="shortcut-example">Hapus seluruh baris dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key shift">S</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Seluruh baris terhapus (sama dengan cc)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Langsung masuk Insert Mode di baris kosong</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">c</span>
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Change word</div>
+                    <div class="shortcut-example">Hapus kata dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di kata yang ingin diubah</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">c</span><span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Kata dihapus, masuk Insert Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">c</span>
+                        <span class="key">c</span>
+                    </div>
+                    <div class="shortcut-desc">Change line</div>
+                    <div class="shortcut-example">Hapus baris dan masuk insert mode (sama dengan S)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">c</span><span class="key">c</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris terhapus dan masuk Insert Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">c</span>
+                        <span class="key">$</span>
+                    </div>
+                    <div class="shortcut-desc">Change to end of line</div>
+                    <div class="shortcut-example">Hapus dari cursor sampai akhir baris</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di titik awal penghapusan</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">c</span><span class="key">$</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks dari cursor ke akhir baris terhapus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Hapus kata sebelum cursor (insert mode)</div>
+                    <div class="shortcut-example">Seperti Ctrl+Backspace di editor biasa</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Insert Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Kata sebelum cursor terhapus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">u</span>
+                    </div>
+                    <div class="shortcut-desc">Hapus sampai awal baris (insert mode)</div>
+                    <div class="shortcut-example">Menghapus semua dari cursor ke awal baris</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Insert Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">u</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Teks dari cursor ke awal baris terhapus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">t</span>
+                    </div>
+                    <div class="shortcut-desc">Indent line (insert mode)</div>
+                    <div class="shortcut-example">Menambah indentasi baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Insert Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">t</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Indentasi bertambah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">d</span>
+                    </div>
+                    <div class="shortcut-desc">Unindent line (insert mode)</div>
+                    <div class="shortcut-example">Mengurangi indentasi baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Insert Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">d</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Indentasi berkurang</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">n</span>
+                    </div>
+                    <div class="shortcut-desc">Auto-complete next match</div>
+                    <div class="shortcut-example">Mencari dan menyelesaikan kata yang cocok berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Ketik beberapa huruf awal kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">n</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mencari kata yang cocok dari buffer</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">p</span>
+                    </div>
+                    <div class="shortcut-desc">Auto-complete previous match</div>
+                    <div class="shortcut-example">Mencari dan menyelesaikan kata yang cocok sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Ketik beberapa huruf awal kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">p</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mencari ke belakang untuk match sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">r</span>
+                    </div>
+                    <div class="shortcut-desc">Insert dari register (insert mode)</div>
+                    <div class="shortcut-example">Menyisipkan isi register tanpa keluar insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Insert Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">r</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan nama register, contoh: <span class="key">"</span> untuk default</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Isi register disisipkan di cursor</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="normal.html" class="page-link prev">Normal Mode</a>
+            <a href="visual.html" class="page-link next">Visual Mode</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Macros & Registers Neovim - Rekaman dan playback aksi berulang dengan register.">
+    <title>Macros & Registers - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn active">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Macros & Registers</span>
+        </div>
+
+        <section id="macros">
+            <div class="mode-header">
+                <h2>Macros & Registers <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Rekaman dan playback aksi berulang dengan register</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">q</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Start recording macro</div>
+                    <div class="shortcut-example">Mulai merekam macro ke register tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">q</span> lalu huruf register (a-z)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Contoh: <span class="key">q</span><span class="key">a</span> untuk rekam ke register a</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Indikator "recording @a" muncul di bawah</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Lakukan aksi yang ingin direkam</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">q</span>
+                    </div>
+                    <div class="shortcut-desc">Stop recording macro</div>
+                    <div class="shortcut-example">Menghentikan rekaman macro</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah selesai merekam aksi</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">q</span> lagi untuk stop</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Macro tersimpan di register</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">@</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Play macro</div>
+                    <div class="shortcut-example">Memainkan macro dari register tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">@</span> lalu huruf register</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Contoh: <span class="key">@</span><span class="key">a</span> untuk play macro a</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Macro dijalankan sekali</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">@</span>
+                        <span class="key">@</span>
+                    </div>
+                    <div class="shortcut-desc">Replay last macro</div>
+                    <div class="shortcut-example">Memainkan macro terakhir yang dijalankan</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah menjalankan macro dengan @a</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">@</span><span class="key">@</span> untuk ulangi macro yang sama</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Lebih cepat tanpa harus sebut register lagi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">count</span>
+                        <span class="key">@</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Play macro multiple times</div>
+                    <div class="shortcut-example">Menjalankan macro berulang kali</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">10</span><span class="key">@</span><span class="key">a</span> untuk jalankan macro a 10 kali</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Macro berjalan berulang sampai count atau error</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key">letter</span>
+                        <span class="key">y</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Yank to specific register</div>
+                    <div class="shortcut-example">Menyalin ke register tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key">a</span><span class="key">y</span><span class="key">y</span> untuk copy ke register a</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Register a-z untuk named registers</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">0-9 untuk numbered registers (yank/delete history)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key">letter</span>
+                        <span class="key">p</span>
+                    </div>
+                    <div class="shortcut-desc">Paste from specific register</div>
+                    <div class="shortcut-example">Menempelkan dari register tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key">a</span><span class="key">p</span> untuk paste dari register a</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">"</span><span class="key">0</span><span class="key">p</span> untuk paste dari yank register (0)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key">"</span><span class="key">1</span><span class="key">p</span> untuk paste dari delete register (1)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:reg</span>
+                        <span class="key cmd">registers</span>
+                    </div>
+                    <div class="shortcut-desc">Show registers</div>
+                    <div class="shortcut-example">Menampilkan isi semua register</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:reg</span> atau <span class="key cmd">:registers</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Daftar semua register dengan isinya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:reg abc</span> untuk lihat register a, b, c saja</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key">+</span>
+                        <span class="key">y</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Yank to system clipboard</div>
+                    <div class="shortcut-example">Menyalin ke clipboard sistem</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key">+</span><span class="key">y</span><span class="key">y</span> untuk copy baris ke clipboard</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">"</span><span class="key">+</span><span class="key">y</span><span class="key">w</span> untuk copy kata ke clipboard</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bisa paste di aplikasi luar Neovim</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key">+</span>
+                        <span class="key">p</span>
+                    </div>
+                    <div class="shortcut-desc">Paste from system clipboard</div>
+                    <div class="shortcut-example">Menempelkan dari clipboard sistem</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key">+</span><span class="key">p</span> untuk paste dari clipboard sistem</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Bisa paste konten yang dicopy dari aplikasi lain</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key">*</span>
+                        <span class="key">y</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Yank to primary selection (X11)</div>
+                    <div class="shortcut-example">Menyalin ke primary selection (Linux)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key">*</span><span class="key">y</span><span class="key">y</span> untuk copy ke primary</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Di Linux, primary adalah middle-click paste</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:let</span>
+                        <span class="key cmd">@a=''</span>
+                    </div>
+                    <div class="shortcut-desc">Clear register</div>
+                    <div class="shortcut-example">Mengosongkan register tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:let @a=''</span> untuk clear register a</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Register a sekarang kosong</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">"</span>
+                        <span class="key shift">A</span>
+                        <span class="key">y</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Append to register (uppercase)</div>
+                    <div class="shortcut-example">Menambahkan ke register (append mode)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">"</span><span class="key shift">A</span><span class="key">y</span><span class="key">y</span> untuk append ke register a</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Isi register a ditambahkan, tidak ditimpa</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:g/pattern/y A</span>
+                    </div>
+                    <div class="shortcut-desc">Collect matches into register</div>
+                    <div class="shortcut-example">Mengumpulkan semua baris yang match ke register</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:g/foo/y A</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua baris dengan "foo" dikumpulkan ke register a</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="windows.html" class="page-link prev">Windows & Tabs</a>
+            <a href="quick-ref.html" class="page-link next">Quick Reference</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

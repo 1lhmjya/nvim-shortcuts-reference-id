@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Editing Neovim - Manipulasi teks lanjutan: indent, join, substitute, dan transformasi teks.">
+    <title>Advanced Editing - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn active">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Advanced Editing</span>
+        </div>
+
+        <section id="editing">
+            <div class="mode-header">
+                <h2>Advanced Editing <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Manipulasi teks lanjutan dan transformasi</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">~</span>
+                    </div>
+                    <div class="shortcut-desc">Toggle case of character</div>
+                    <div class="shortcut-example">Mengubah huruf besar/kecil karakter</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di karakter yang ingin diubah</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">~</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">a → A, B → b, dkk</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text"><span class="key">5</span><span class="key">~</span> untuk ubah 5 karakter</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">~</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Toggle case of text object</div>
+                    <div class="shortcut-example">Mengubah case sebagian teks</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key">~</span><span class="key">w</span> ubah case 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">g</span><span class="key">~</span><span class="key">$</span> ubah case sampai akhir baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key">g</span><span class="key">~</span><span class="key">~</span> ubah case seluruh baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">u</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Make text lowercase</div>
+                    <div class="shortcut-example">Mengubah teks menjadi huruf kecil</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key">u</span><span class="key">w</span> jadikan huruf kecil 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">g</span><span class="key">u</span><span class="key">u</span> jadikan huruf kecil 1 baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key shift">U</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Make text UPPERCASE</div>
+                    <div class="shortcut-example">Mengubah teks menjadi huruf besar</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key shift">U</span><span class="key">w</span> jadikan huruf besar 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">g</span><span class="key shift">U</span><span class="key shift">U</span> jadikan huruf besar 1 baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">&gt;</span>
+                        <span class="key">&gt;</span>
+                    </div>
+                    <div class="shortcut-desc">Indent current line</div>
+                    <div class="shortcut-example">Menambah indentasi baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">&gt;</span><span class="key">&gt;</span> (dua kali >)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris bergeser sesuai shiftwidth</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key">5</span><span class="key">&gt;</span><span class="key">&gt;</span> untuk indent 5 baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">&lt;</span>
+                        <span class="key">&lt;</span>
+                    </div>
+                    <div class="shortcut-desc">Unindent current line</div>
+                    <div class="shortcut-example">Mengurangi indentasi baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">&lt;</span><span class="key">&lt;</span> (dua kali <)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris bergeser ke kiri sesuai shiftwidth</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">=</span>
+                        <span class="key">=</span>
+                    </div>
+                    <div class="shortcut-desc">Auto-indent current line</div>
+                    <div class="shortcut-example">Memformat indentasi otomatis</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">=</span><span class="key">=</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris diformat dengan indentasi yang tepat</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bergantung pada filetype dan indent settings</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">q</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Format text (wrap at textwidth)</div>
+                    <div class="shortcut-example">Memformat teks sesuai lebar maksimum</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key">q</span><span class="key">w</span> untuk format 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">g</span><span class="key">q</span><span class="key">q</span> atau <span class="key">g</span><span class="key">q</span><span class="key">$</span> untuk format paragraf</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks di-wrap sesuai textwidth setting</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">J</span>
+                    </div>
+                    <div class="shortcut-desc">Join lines</div>
+                    <div class="shortcut-example">Menggabungkan baris saat ini dengan baris bawahnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di baris pertama</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key shift">J</span> (Shift+j)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Baris bawah digabung ke baris saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Spasi otomatis ditambahkan di antara</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">J</span>
+                    </div>
+                    <div class="shortcut-desc">Join lines without space</div>
+                    <div class="shortcut-example">Menggabungkan baris tanpa menambah spasi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di baris pertama</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">g</span><span class="key shift">J</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Baris digabung tanpa spasi pemisah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">d</span>
+                        <span class="key">t</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Delete until character</div>
+                    <div class="shortcut-example">Hapus sampai karakter tertentu (tidak termasuk)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">d</span><span class="key">t</span><span class="key">;</span> untuk hapus sampai ;</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Karakter target (misal ;) tidak ikut terhapus</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Sangat berguna untuk hapus dalam quotes tanpa hapus quotes</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">d</span>
+                        <span class="key">f</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Delete to character (inclusive)</div>
+                    <div class="shortcut-example">Hapus sampai karakter tertentu (termasuk)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">d</span><span class="key">f</span><span class="key">)</span> untuk hapus sampai ) termasuk</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Karakter target juga ikut terhapus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">c</span>
+                        <span class="key">t</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Change until character</div>
+                    <div class="shortcut-example">Hapus sampai karakter dan masuk insert mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">c</span><span class="key">t</span><span class="key">"</span> untuk change sampai quote</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Langsung masuk Insert Mode setelah hapus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">y</span>
+                        <span class="key">t</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Yank until character</div>
+                    <div class="shortcut-example">Copy sampai karakter tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">y</span><span class="key">t</span><span class="key">;</span> untuk copy sampai ;</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Karakter target tidak ikut tercopy</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">r</span>
+                        <span class="key">Enter</span>
+                    </div>
+                    <div class="shortcut-desc">Split line at cursor (like Enter)</div>
+                    <div class="shortcut-example">Memecah baris di posisi cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di tempat ingin memecah baris</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">r</span> lalu <span class="key enter">Enter</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Baris dipecah, tetap di Normal Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">w</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Format lines (wrap)</div>
+                    <div class="shortcut-example">Memformat teks dengan wrapping</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key">w</span><span class="key">w</span> untuk format 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Teks diformat dan di-wrap sesuai lebar</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">K</span>
+                    </div>
+                    <div class="shortcut-desc">Lookup keyword (man page)</div>
+                    <div class="shortcut-example">Melihat definisi/man page dari kata di cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di fungsi/keyword</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key shift">K</span> (Shift+k)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Man page atau definisi akan ditampilkan</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan q untuk keluar dari man page</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">?</span>
+                        <span class="key">motion</span>
+                    </div>
+                    <div class="shortcut-desc">Rot13 encoding</div>
+                    <div class="shortcut-example">Mengubah teks dengan cipher ROT13</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key">g</span><span class="key">?</span><span class="key">w</span> untuk ROT13 1 kata</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Teks diubah dengan ROT13 cipher</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Berguna untuk enkode/dekode sederhana</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="navigation.html" class="page-link prev">Navigasi</a>
+            <a href="files.html" class="page-link next">Files & Buffers</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

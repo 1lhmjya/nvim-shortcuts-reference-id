@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Files & Buffers Neovim - Mengelola file, buffer, dan session dengan efisien.">
+    <title>Files & Buffers - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn active">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Files & Buffers</span>
+        </div>
+
+        <section id="files">
+            <div class="mode-header">
+                <h2>Files & Buffers <span class="mode-indicator mode-command">COMMAND</span></h2>
+                <p>Mengelola file, buffer, dan session dengan efisien</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:e</span>
+                        <span class="key cmd">filename</span>
+                    </div>
+                    <div class="shortcut-desc">Edit file</div>
+                    <div class="shortcut-example">Membuka file untuk diedit</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu <span class="key cmd">e</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik nama file, tekan Tab untuk autocomplete</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:e .</span> untuk buka file explorer</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:enew</span>
+                    </div>
+                    <div class="shortcut-desc">Edit new file (empty buffer)</div>
+                    <div class="shortcut-example">Membuat buffer baru yang kosong</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:enew</span> untuk buat buffer kosong</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Buffer baru tanpa nama (untitled)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Save dengan <span class="key cmd">:w filename</span></span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:ls</span>
+                        <span class="key cmd">:buffers</span>
+                    </div>
+                    <div class="shortcut-desc">List all buffers</div>
+                    <div class="shortcut-example">Menampilkan daftar semua buffer yang terbuka</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:ls</span> atau <span class="key cmd">:buffers</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Daftar buffer dengan nomor dan status</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">% = current, # = alternate, a = active, h = hidden, + = modified</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:b</span>
+                        <span class="key cmd">n</span>
+                    </div>
+                    <div class="shortcut-desc">Go to buffer number n</div>
+                    <div class="shortcut-example">Pindah ke buffer dengan nomor tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Lihat nomor buffer dari <span class="key cmd">:ls</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:b 3</span> untuk pindah ke buffer 3</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:b nama</span> untuk pindah berdasarkan nama (tab completion)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:bn</span>
+                        <span class="key cmd">:bnext</span>
+                    </div>
+                    <div class="shortcut-desc">Next buffer</div>
+                    <div class="shortcut-example">Pindah ke buffer berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:bn</span> atau <span class="key cmd">:bnext</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Pindah ke buffer selanjutnya dalam daftar</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Shortcut: map ke <span class="key">:bn</span> di konfigurasi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:bp</span>
+                        <span class="key cmd">:bprevious</span>
+                    </div>
+                    <div class="shortcut-desc">Previous buffer</div>
+                    <div class="shortcut-example">Pindah ke buffer sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:bp</span> atau <span class="key cmd">:bprevious</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Pindah ke buffer sebelumnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Shortcut: map ke <span class="key">:bp</span> di konfigurasi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:b#</span>
+                        <span class="key cmd">:b Ctrl+^</span>
+                    </div>
+                    <div class="shortcut-desc">Alternate buffer</div>
+                    <div class="shortcut-example">Pindah ke buffer sebelumnya yang diedit</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:b#</span> atau <span class="key cmd">:b Ctrl+^</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Pindah ke buffer yang sebelumnya diakses</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Berguna untuk switch cepat antara 2 file</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:bd</span>
+                        <span class="key cmd">:bdelete</span>
+                    </div>
+                    <div class="shortcut-desc">Delete buffer</div>
+                    <div class="shortcut-example">Menutup buffer saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:bd</span> untuk tutup buffer saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:bd 2</span> untuk tutup buffer nomor 2</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:bd!</span> untuk force close tanpa save</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:bw</span>
+                        <span class="key cmd">:bwipeout</span>
+                    </div>
+                    <div class="shortcut-desc">Wipeout buffer (force delete)</div>
+                    <div class="shortcut-example">Menghapus buffer sepenuhnya dari memory</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:bw</span> untuk wipeout buffer saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Lebih "keras" dari bdelete - menghapus dari memory sepenuhnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:wa</span>
+                    </div>
+                    <div class="shortcut-desc">Write all buffers</div>
+                    <div class="shortcut-example">Menyimpan semua buffer yang terbuka</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:wa</span> untuk save semua buffer</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua file yang dimodifikasi akan disimpan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:wa!</span> untuk force write all</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:xa</span>
+                        <span class="key cmd">:xall</span>
+                    </div>
+                    <div class="shortcut-desc">Write all and quit</div>
+                    <div class="shortcut-example">Simpan semua buffer lalu keluar</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:xa</span> atau <span class="key cmd">:xall</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua buffer yang dimodifikasi disimpan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Neovim ditutup setelah semua disimpan</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:qa</span>
+                        <span class="key cmd">:qall</span>
+                    </div>
+                    <div class="shortcut-desc">Quit all</div>
+                    <div class="shortcut-example">Keluar dari semua buffer</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:qa</span> untuk tutup semua buffer</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Hanya jika tidak ada perubahan yang belum disimpan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:qa!</span> untuk force quit all</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:cd</span>
+                        <span class="key cmd">path</span>
+                    </div>
+                    <div class="shortcut-desc">Change directory</div>
+                    <div class="shortcut-example">Mengubah working directory</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:cd /path/to/dir</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:cd %:h</span> untuk ke folder file saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:cd -</span> untuk ke folder sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:pwd</span>
+                    </div>
+                    <div class="shortcut-desc">Print working directory</div>
+                    <div class="shortcut-example">Menampilkan direktori kerja saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:pwd</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Path lengkap ditampilkan di bawah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:mks</span>
+                        <span class="key cmd">filename</span>
+                    </div>
+                    <div class="shortcut-desc">Make session file</div>
+                    <div class="shortcut-example">Menyimpan session ke file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:mks session.vim</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Session disimpan ke file</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:source session.vim</span> untuk restore</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:so</span>
+                        <span class="key cmd">filename</span>
+                    </div>
+                    <div class="shortcut-desc">Source file</div>
+                    <div class="shortcut-example">Menjalankan script/session file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:so session.vim</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Session dipulihkan - buffer, layout, dll</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="editing.html" class="page-link prev">Advanced Editing</a>
+            <a href="search.html" class="page-link next">Search & Replace</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

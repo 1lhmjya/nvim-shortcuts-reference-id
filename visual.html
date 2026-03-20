@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visual Mode Neovim - Seleksi teks dengan berbagai cara: character-wise, line-wise, dan block mode.">
+    <title>Visual Mode - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn active">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Visual Mode</span>
+        </div>
+
+        <section id="visual">
+            <div class="mode-header">
+                <h2>Visual Mode <span class="mode-indicator mode-visual">VISUAL</span></h2>
+                <p>Seleksi teks dengan berbagai cara untuk manipulasi</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Visual Mode (character-wise)</div>
+                    <div class="shortcut-example">Seleksi teks per karakter</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">v</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Gerakkan cursor untuk menyeleksi karakter per karakter</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks yang terseleksi akan terhighlight</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan <span class="key">y</span> untuk copy, <span class="key">d</span> untuk delete</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key shift">V</span>
+                    </div>
+                    <div class="shortcut-desc">Visual Line Mode</div>
+                    <div class="shortcut-example">Seleksi teks per baris penuh</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key shift">V</span> (Shift+v)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Baris saat ini terhighlight penuh</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Gerakkan <span class="key">j</span> atau <span class="key">k</span> untuk menambah baris</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Sangat berguna untuk copy/paste multiple baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Visual Block Mode</div>
+                    <div class="shortcut-example">Seleksi teks dalam bentuk block/kotak</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">v</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Gerakkan cursor untuk membentuk seleksi kotak</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Berguna untuk edit multi-kolom seperti tabel</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Bisa <span class="key">I</span> untuk insert di multiple baris sekaligus</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">o</span>
+                    </div>
+                    <div class="shortcut-desc">Swap cursor position (visual mode)</div>
+                    <div class="shortcut-example">Pindah cursor ke ujung lain seleksi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Saat di Visual Mode dengan seleksi aktif</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">o</span> untuk pindah ke ujung lain</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Memudahkan mengatur ulang seleksi dari sisi lain</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">a</span>
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Select a word (visual mode)</div>
+                    <div class="shortcut-example">Menyeleksi satu kata beserta spasi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">a</span><span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Kata saat ini + spasi setelahnya terseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bisa diulang untuk menambah seleksi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">i</span>
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Select inner word (visual mode)</div>
+                    <div class="shortcut-example">Menyeleksi kata tanpa spasi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">i</span><span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Hanya kata saat ini yang terseleksi (tanpa spasi)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Lebih presisi untuk manipulasi kata</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">a</span>
+                        <span class="key">"</span>
+                    </div>
+                    <div class="shortcut-desc">Select text in quotes (with quotes)</div>
+                    <div class="shortcut-example">Menyeleksi teks dalam quote termasuk quote-nya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">a</span><span class="key">"</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Seluruh teks dalam quote + quote terseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bisa pakai <span class="key">a</span><span class="key">'</span> atau <span class="key">a</span><span class="key">`</span> juga</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">i</span>
+                        <span class="key">"</span>
+                    </div>
+                    <div class="shortcut-desc">Select text in quotes (without quotes)</div>
+                    <div class="shortcut-example">Menyeleksi teks dalam quote tanpa quote</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">i</span><span class="key">"</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Hanya teks dalam quote yang terseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Quote pembuka dan penutup tidak ikut terseleksi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">a</span>
+                        <span class="key">(</span>
+                        <span class="key">atau</span>
+                        <span class="key">a</span>
+                        <span class="key">)</span>
+                    </div>
+                    <div class="shortcut-desc">Select text in parentheses (with parens)</div>
+                    <div class="shortcut-example">Menyeleksi teks dalam kurung termasuk kurungnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">a</span><span class="key">(</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Seluruh konten dalam tanda kurung + kurungnya terseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Berlaku untuk (), {}, []</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">i</span>
+                        <span class="key">(</span>
+                        <span class="key">atau</span>
+                        <span class="key">i</span>
+                        <span class="key">)</span>
+                    </div>
+                    <div class="shortcut-desc">Select text in parentheses (inner)</div>
+                    <div class="shortcut-example">Menyeleksi teks dalam kurung tanpa kurung</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Visual Mode, tekan <span class="key">i</span><span class="key">(</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Hanya konten dalam tanda kurung yang terseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Kurung pembuka dan penutup tidak ikut</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">&gt;</span>
+                    </div>
+                    <div class="shortcut-desc">Indent seleksi (visual mode)</div>
+                    <div class="shortcut-example">Menambah indentasi pada teks yang terseleksi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Seleksi teks dalam Visual Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">&gt;</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks terseleksi bergeser ke kanan</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">&lt;</span>
+                    </div>
+                    <div class="shortcut-desc">Unindent seleksi (visual mode)</div>
+                    <div class="shortcut-example">Mengurangi indentasi pada teks yang terseleksi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Seleksi teks dalam Visual Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">&lt;</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Teks terseleksi bergeser ke kiri</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Reselect last visual selection</div>
+                    <div class="shortcut-example">Menyeleksi ulang area yang terakhir kali diseleksi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah melakukan operasi pada seleksi</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">g</span><span class="key">v</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Area seleksi yang sama akan terpilih kembali</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="insert.html" class="page-link prev">Insert Mode</a>
+            <a href="command.html" class="page-link next">Command Mode</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

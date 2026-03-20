@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Navigation Neovim - Navigasi cepat dengan marks, jumps, dan go-to commands.">
+    <title>Navigasi Cepat - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn active">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Navigasi Cepat</span>
+        </div>
+
+        <section id="navigation">
+            <div class="mode-header">
+                <h2>Advanced Navigation <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Navigasi cepat dengan marks, jumps, dan go-to commands</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">0</span>
+                    </div>
+                    <div class="shortcut-desc">Go to start of line (column 0)</div>
+                    <div class="shortcut-example">Pindah ke awal baris (karakter pertama)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">0</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke kolom pertama (0)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Beda dengan ^ yang ke karakter non-blank pertama</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">^</span>
+                    </div>
+                    <div class="shortcut-desc">Go to first non-blank character</div>
+                    <div class="shortcut-example">Pindah ke karakter non-spasi pertama</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">^</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke karakter pertama yang bukan whitespace</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Sangat berguna untuk kode dengan indentasi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">$</span>
+                    </div>
+                    <div class="shortcut-desc">Go to end of line</div>
+                    <div class="shortcut-example">Pindah ke akhir baris</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">$</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke karakter terakhir baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bisa dikombinasikan dengan operator: d$ (delete to end)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">g</span>
+                    </div>
+                    <div class="shortcut-desc">Go to first line of file</div>
+                    <div class="shortcut-example">Pindah ke baris pertama file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">g</span><span class="key">g</span> (dua kali g)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke awal file (baris 1)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key">5</span><span class="key">g</span><span class="key">g</span> untuk ke baris ke-5</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key shift">G</span>
+                    </div>
+                    <div class="shortcut-desc">Go to last line of file</div>
+                    <div class="shortcut-example">Pindah ke baris terakhir file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key shift">G</span> (Shift+g)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke baris terakhir file</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key">50</span><span class="key shift">G</span> untuk ke baris 50</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:</span>
+                        <span class="key cmd">number</span>
+                    </div>
+                    <div class="shortcut-desc">Go to specific line</div>
+                    <div class="shortcut-example">Pindah ke nomor baris tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> untuk masuk command mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik nomor baris, misal <span class="key cmd">25</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan Enter, cursor pindah ke baris 25</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Forward to start of next word</div>
+                    <div class="shortcut-example">Lompat ke awal kata berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor pindah ke awal kata berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key">3</span><span class="key">w</span> untuk maju 3 kata</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">WORD vs word: W untuk whitespace-separated</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">b</span>
+                    </div>
+                    <div class="shortcut-desc">Backward to start of previous word</div>
+                    <div class="shortcut-example">Lompat ke awal kata sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">b</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor mundur ke awal kata sebelumnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key shift">B</span> untuk WORD (whitespace-separated)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">e</span>
+                    </div>
+                    <div class="shortcut-desc">Forward to end of word</div>
+                    <div class="shortcut-example">Lompat ke akhir kata saat ini/berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">e</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Cursor ke akhir kata (bukan awal)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key shift">E</span> untuk WORD</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">(</span>
+                    </div>
+                    <div class="shortcut-desc">Backward one sentence</div>
+                    <div class="shortcut-example">Mundur ke kalimat sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">(</span> untuk ke kalimat sebelumnya</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Berguna untuk navigasi dalam teks prosa</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">)</span>
+                    </div>
+                    <div class="shortcut-desc">Forward one sentence</div>
+                    <div class="shortcut-example">Maju ke kalimat berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">)</span> untuk ke kalimat berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Berguna untuk navigasi dalam teks prosa</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">{</span>
+                    </div>
+                    <div class="shortcut-desc">Backward one paragraph</div>
+                    <div class="shortcut-example">Mundur satu paragraf</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">{</span> untuk ke paragraf sebelumnya</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Dalam kode: pindah ke block kosong sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">}</span>
+                    </div>
+                    <div class="shortcut-desc">Forward one paragraph</div>
+                    <div class="shortcut-example">Maju satu paragraf</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">}</span> untuk ke paragraf berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Dalam kode: pindah ke block kosong berikutnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">%</span>
+                    </div>
+                    <div class="shortcut-desc">Go to matching bracket/parenthesis</div>
+                    <div class="shortcut-example">Pindah ke bracket/kurung yang berpasangan</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di bracket/kurung</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">%</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Cursor pindah ke bracket pasangannya: () [] {}</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Sangat berguna untuk navigasi kode bersarang</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">*</span>
+                    </div>
+                    <div class="shortcut-desc">Search forward for word under cursor</div>
+                    <div class="shortcut-example">Cari kemunculan berikutnya dari kata di cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di kata yang ingin dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">*</span> untuk cari ke depan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key">n</span> untuk ke hasil berikutnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">#</span>
+                    </div>
+                    <div class="shortcut-desc">Search backward for word under cursor</div>
+                    <div class="shortcut-example">Cari kemunculan sebelumnya dari kata di cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di kata yang ingin dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">#</span> untuk cari ke belakang</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key shift">N</span> untuk ke hasil sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">f</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Find character forward on line</div>
+                    <div class="shortcut-example">Cari karakter tertentu dalam baris (ke depan)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">f</span> lalu karakter yang dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Contoh: <span class="key">f</span><span class="key">;</span> cari ; ke depan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key">;</span> untuk ke kemunculan berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="key">,</span> untuk ke kemunculan sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">F</span>
+                        <span class="key">char</span>
+                    </div>
+                    <div class="shortcut-desc">Find character backward on line</div>
+                    <div class="shortcut-example">Cari karakter tertentu dalam baris (ke belakang)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key shift">F</span> lalu karakter yang dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Contoh: <span class="key shift">F</span><span class="key">(</span> cari ( ke belakang</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">m</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Set mark at cursor position</div>
+                    <div class="shortcut-example">Menandai posisi dengan huruf tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di lokasi penting</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">m</span> lalu huruf, misal <span class="key">m</span><span class="key">a</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Posisi ditandai dengan 'a'</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Huruf kecil = buffer, huruf besar = global</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">'</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Go to mark (line only)</div>
+                    <div class="shortcut-example">Pindah ke baris yang ditandai</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">'</span> lalu huruf mark</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">'</span><span class="key">a</span> untuk ke baris mark a</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Cursor di awal baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">`</span>
+                        <span class="key">letter</span>
+                    </div>
+                    <div class="shortcut-desc">Go to mark (exact position)</div>
+                    <div class="shortcut-example">Pindah ke posisi tepat yang ditandai</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">`</span> (backtick) lalu huruf mark</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key">`</span><span class="key">a</span> untuk ke posisi tepat mark a</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Presisi sampai kolom</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">]</span>
+                    </div>
+                    <div class="shortcut-desc">Follow tag (jump to definition)</div>
+                    <div class="shortcut-example">Lompat ke definisi fungsi/variabel</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di fungsi/variabel</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">]</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Pindah ke definisi (memerlukan tags)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">t</span>
+                    </div>
+                    <div class="shortcut-desc">Jump back from tag</div>
+                    <div class="shortcut-example">Kembali dari lompatan tag</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah lompat ke definisi dengan Ctrl+]</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">t</span> untuk kembali</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">o</span>
+                    </div>
+                    <div class="shortcut-desc">Go to older position in jump list</div>
+                    <div class="shortcut-example">Mundur dalam riwayat navigasi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">o</span> untuk mundur</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Bisa diulang untuk terus mundur</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Melacak semua lompatan besar (gg, G, search, etc)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">i</span>
+                    </div>
+                    <div class="shortcut-desc">Go to newer position in jump list</div>
+                    <div class="shortcut-example">Maju dalam riwayat navigasi</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">i</span> untuk maju</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Kebalikan dari Ctrl+o</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="command.html" class="page-link prev">Command Mode</a>
+            <a href="editing.html" class="page-link next">Advanced Editing</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

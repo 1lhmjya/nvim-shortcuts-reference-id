@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dasar-dasar Neovim - Mode, perintah fundamental, dan navigasi dasar yang wajib dikuasai.">
+    <title>Dasar-Dasar Neovim - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn active">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Dasar-Dasar</span>
+        </div>
+
+        <section id="basics">
+            <div class="mode-header">
+                <h2>Dasar-Dasar Neovim <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Hal pertama yang perlu dipahami sebelum menggunakan Neovim</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">i</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Insert Mode (sebelum cursor)</div>
+                    <div class="shortcut-example">Mulai mengetik di posisi cursor saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Pastikan Anda di <em>Normal Mode</em> (tekan Esc jika perlu)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">i</span> - cursor tidak akan berpindah</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mulai mengetik - teks muncul sebelum cursor</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan <span class="key enter">Esc</span> untuk kembali ke Normal Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">a</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Insert Mode (setelah cursor)</div>
+                    <div class="shortcut-example">Append - mulai mengetik setelah karakter saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Pastikan Anda di <em>Normal Mode</em></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">a</span> - cursor akan bergerak 1 karakter ke kanan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mulai mengetik - teks muncul setelah cursor awal</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan <span class="key enter">Esc</span> untuk keluar dari Insert Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key enter">Esc</span>
+                        <span class="key-joiner">atau</span>
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">[</span>
+                    </div>
+                    <div class="shortcut-desc">Kembali ke Normal Mode dari mode lain</div>
+                    <div class="shortcut-example">Tekan Esc untuk keluar dari Insert/Visual/Command mode</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Saat di Insert/Visual/Command mode, tekan tombol <span class="key enter">Esc</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Anda akan kembali ke <em>Normal Mode</em></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Alternatif: <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">[</span> juga berfungsi sama</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Command Mode</div>
+                    <div class="shortcut-example">Untuk menjalankan perintah seperti :w, :q, :help</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">:</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Kursor pindah ke <em>bagian bawah layar</em> dengan tanda ":"</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Ketik perintah, contoh: <em>w</em> untuk save</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan <span class="key enter">Enter</span> untuk menjalankan</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Visual Mode (character-wise)</div>
+                    <div class="shortcut-example">Seleksi teks per karakter</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai (Seleksi Karakter):</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di awal teks yang ingin diseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">v</span> - masuk ke Visual Mode</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Gerakkan cursor dengan <span class="key">h/j/k/l</span> untuk menyeleksi</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Teks akan <em>terhighlight</em> saat Anda bergerak</span></div>
+                        <div class="usage-step"><span class="step-num">5</span><span class="step-text">Tekan <span class="key">y</span> untuk copy, <span class="key">d</span> untuk delete</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key shift">V</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Visual Line Mode (line-wise)</div>
+                    <div class="shortcut-example">Seleksi teks per baris penuh</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai (Seleksi Baris):</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di baris yang ingin diseleksi</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key shift">V</span> (Shift+v) - <em>seluruh baris</em> akan terhighlight</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Gerakkan <span class="key">j</span> atau <span class="key">k</span> untuk menambah baris</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Tekan <span class="key">y</span> untuk copy baris, <span class="key">d</span> untuk delete</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Masuk ke Visual Block Mode</div>
+                    <div class="shortcut-example">Seleksi teks dalam bentuk block/kotak</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai (Seleksi Block):</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di sudut awal block</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">v</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Gerakkan cursor untuk membentuk kotak seleksi</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Sangat berguna untuk edit <em>multi-kolom</em> seperti tabel</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">u</span>
+                    </div>
+                    <div class="shortcut-desc">Undo (batalkan perubahan)</div>
+                    <div class="shortcut-example">Mengembalikan ke state sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">u</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Aksi terakhir akan dibatalkan (contoh: penghapusan, pengetikan)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key">u</span> berulang kali untuk undo bertingkat</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">r</span>
+                    </div>
+                    <div class="shortcut-desc">Redo (ulangi perubahan yang di-undo)</div>
+                    <div class="shortcut-example">Mengembalikan perubahan yang baru saja di-undo</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah undo dengan <span class="key">u</span>, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">r</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Perubahan yang di-undo akan dikembalikan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Bisa tekan berulang untuk redo bertingkat</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">.</span>
+                    </div>
+                    <div class="shortcut-desc">Repeat last change</div>
+                    <div class="shortcut-example">Ulangi perubahan terakhir yang dilakukan</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Lakukan suatu aksi (contoh: <span class="key">dw</span> untuk delete word)</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Gerakkan cursor ke lokasi lain</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key">.</span> - aksi yang sama akan diulang</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Power feature! Bisa dikombinasikan dengan <span class="key">5</span><span class="key">.</span> untuk ulang 5x</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">g</span>
+                    </div>
+                    <div class="shortcut-desc">Tampilkan informasi file</div>
+                    <div class="shortcut-example">Menunjukkan nama file, posisi cursor, dll</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">g</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Informasi muncul di <em>bagian bawah layar</em></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Menampilkan: nama file, baris, kolom, dan persentase</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="index.html" class="page-link prev">Beranda</a>
+            <a href="normal.html" class="page-link next">Normal Mode</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

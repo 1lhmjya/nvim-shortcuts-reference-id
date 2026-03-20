@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Command Mode Neovim - Perintah command-line untuk manipulasi file, pencarian, dan konfigurasi.">
+    <title>Command Mode - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn active">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Command Mode</span>
+        </div>
+
+        <section id="command">
+            <div class="mode-header">
+                <h2>Command Mode <span class="mode-indicator mode-command">COMMAND</span></h2>
+                <p>Perintah command-line untuk manipulasi file dan konfigurasi</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:w</span>
+                    </div>
+                    <div class="shortcut-desc">Write (save) file</div>
+                    <div class="shortcut-example">Menyimpan perubahan ke file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> untuk masuk Command Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik <span class="key cmd">w</span> lalu tekan <span class="key enter">Enter</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">File tersimpan, akan ada konfirmasi di bawah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:q</span>
+                    </div>
+                    <div class="shortcut-desc">Quit Neovim</div>
+                    <div class="shortcut-example">Menutup editor (hanya jika sudah save)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> untuk masuk Command Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik <span class="key cmd">q</span> lalu tekan <span class="key enter">Enter</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Jika ada perubahan belum disimpan, akan error</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:wq</span>
+                        <span class="key cmd">:x</span>
+                    </div>
+                    <div class="shortcut-desc">Save and quit</div>
+                    <div class="shortcut-example">Menyimpan file lalu keluar</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> untuk masuk Command Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik <span class="key cmd">wq</span> atau <span class="key cmd">x</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">File disimpan lalu Neovim ditutup</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Shortcut: <span class="key modifier">Shift</span><span class="key-joiner">+</span><span class="key">ZZ</span> dari Normal Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:q!</span>
+                    </div>
+                    <div class="shortcut-desc">Force quit (discard changes)</div>
+                    <div class="shortcut-example">Keluar tanpa menyimpan perubahan</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> untuk masuk Command Mode</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik <span class="key cmd">q!</span> lalu Enter</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Semua perubahan dibuang, Neovim ditutup</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">⚠️ Hati-hati, perubahan tidak bisa dikembalikan!</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:w!</span>
+                    </div>
+                    <div class="shortcut-desc">Force write</div>
+                    <div class="shortcut-example">Menyimpan file meskipun read-only</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Gunakan saat file read-only atau permission bermasalah</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Memerlukan permission sistem file</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:e</span>
+                        <span class="key cmd">filename</span>
+                    </div>
+                    <div class="shortcut-desc">Edit file</div>
+                    <div class="shortcut-example">Membuka file untuk diedit</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu ketik <span class="key cmd">e</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik nama file, bisa pakai Tab untuk autocomplete</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key enter">Enter</span> untuk buka file</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:pwd</span>
+                    </div>
+                    <div class="shortcut-desc">Print working directory</div>
+                    <div class="shortcut-example">Menampilkan direktori kerja saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu ketik <span class="key cmd">pwd</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Path direktori saat ini ditampilkan di bawah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:cd</span>
+                        <span class="key cmd">path</span>
+                    </div>
+                    <div class="shortcut-desc">Change directory</div>
+                    <div class="shortcut-example">Mengubah direktori kerja</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu ketik <span class="key cmd">cd</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik path direktori tujuan</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Gunakan <span class="key cmd">:cd %:h</span> untuk ke folder file saat ini</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:ls</span>
+                    </div>
+                    <div class="shortcut-desc">List buffers</div>
+                    <div class="shortcut-example">Menampilkan daftar file yang terbuka</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu ketik <span class="key cmd">ls</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Daftar buffer ditampilkan dengan nomor dan status</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">% = current, # = alternate, a = active, h = hidden</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:b</span>
+                        <span class="key cmd">number</span>
+                    </div>
+                    <div class="shortcut-desc">Switch to buffer number</div>
+                    <div class="shortcut-example">Pindah ke buffer dengan nomor tertentu</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Lihat nomor buffer dari <span class="key cmd">:ls</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Ketik <span class="key cmd">:b 2</span> untuk pindah ke buffer 2</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Atau <span class="key cmd">:b name</span> untuk pindah berdasarkan nama</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:bd</span>
+                    </div>
+                    <div class="shortcut-desc">Buffer delete</div>
+                    <div class="shortcut-example">Menutup buffer saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">:</span> lalu ketik <span class="key cmd">bd</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Buffer saat ini ditutup (file tetap tersimpan)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:bd!</span> untuk force close tanpa save</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:set</span>
+                        <span class="key cmd">option</span>
+                    </div>
+                    <div class="shortcut-desc">Set option</div>
+                    <div class="shortcut-example">Mengubah setting Neovim</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:set nu</span> → tampilkan nomor baris</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:set nonu</span> → sembunyikan nomor baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:set ts=4</span> → tab stop = 4 spasi</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text"><span class="key cmd">:set ic</span> → ignore case dalam pencarian</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:help</span>
+                        <span class="key cmd">topic</span>
+                    </div>
+                    <div class="shortcut-desc">Buka help/documentation</div>
+                    <div class="shortcut-example">Melihat dokumentasi Neovim</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:help</span> → buka help umum</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:help motion.txt</span> → help tentang motion</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:help 'number'</span> → help tentang option number</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="step-text">Dalam help, tekan <span class="key">Ctrl</span><span class="key-joiner">+</span><span class="key">]</span> untuk follow link</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:!</span>
+                        <span class="key cmd">command</span>
+                    </div>
+                    <div class="shortcut-desc">Execute shell command</div>
+                    <div class="shortcut-example">Menjalankan perintah shell dari dalam Neovim</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:!ls</span> → list files dalam folder</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:!gcc %</span> → compile file saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Tekan <span class="key enter">Enter</span> untuk kembali ke Neovim</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:r</span>
+                        <span class="key cmd">!command</span>
+                    </div>
+                    <div class="shortcut-desc">Insert output of shell command</div>
+                    <div class="shortcut-example">Membaca output perintah shell ke dalam buffer</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:r !date</span> → insert tanggal dan waktu saat ini</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:r !ls</span> → insert daftar file</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Output perintah dimasukkan ke buffer</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="visual.html" class="page-link prev">Visual Mode</a>
+            <a href="navigation.html" class="page-link next">Navigasi</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Windows & Tabs Neovim - Split window dan tab management untuk multi-file editing.">
+    <title>Windows & Tabs - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn active">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Windows & Tabs</span>
+        </div>
+
+        <section id="windows">
+            <div class="mode-header">
+                <h2>Windows & Tabs <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Split window dan tab management untuk multi-file editing</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:split</span>
+                        <span class="key cmd">:sp</span>
+                    </div>
+                    <div class="shortcut-desc">Split window horizontally</div>
+                    <div class="shortcut-example">Membagi window secara horizontal (atas-bawah)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:split</span> atau <span class="key cmd">:sp</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window dibagi menjadi 2 (atas-bawah)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key cmd">:split filename</span> untuk split dengan file lain</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:vsplit</span>
+                        <span class="key cmd">:vsp</span>
+                    </div>
+                    <div class="shortcut-desc">Split window vertically</div>
+                    <div class="shortcut-example">Membagi window secara vertikal (kiri-kanan)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:vsplit</span> atau <span class="key cmd">:vsp</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window dibagi menjadi 2 (kiri-kanan)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key cmd">:vsplit filename</span> untuk split dengan file lain</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">s</span>
+                    </div>
+                    <div class="shortcut-desc">Split horizontally</div>
+                    <div class="shortcut-example">Shortcut keyboard untuk split horizontal</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> lalu <span class="key">s</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window ter-split horizontal</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">v</span>
+                    </div>
+                    <div class="shortcut-desc">Split vertically</div>
+                    <div class="shortcut-example">Shortcut keyboard untuk split vertikal</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> lalu <span class="key">v</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window ter-split vertikal</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">w</span>
+                    </div>
+                    <div class="shortcut-desc">Switch to next window</div>
+                    <div class="shortcut-example">Pindah ke window berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> lalu <span class="key">w</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Focus pindah ke window selanjutnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Ulangi untuk siklus window</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">h</span>
+                    </div>
+                    <div class="shortcut-desc">Move to left window</div>
+                    <div class="shortcut-example">Pindah ke window di kiri</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">h</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Focus pindah ke window sebelah kiri</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">j</span>
+                    </div>
+                    <div class="shortcut-desc">Move to window below</div>
+                    <div class="shortcut-example">Pindah ke window di bawah</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">j</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Focus pindah ke window sebelah bawah</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">k</span>
+                    </div>
+                    <div class="shortcut-desc">Move to window above</div>
+                    <div class="shortcut-example">Pindah ke window di atas</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">k</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Focus pindah ke window sebelah atas</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">l</span>
+                    </div>
+                    <div class="shortcut-desc">Move to right window</div>
+                    <div class="shortcut-example">Pindah ke window di kanan</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">l</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Focus pindah ke window sebelah kanan</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">q</span>
+                    </div>
+                    <div class="shortcut-desc">Close current window</div>
+                    <div class="shortcut-example">Menutup window saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">q</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window saat ini ditutup</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Buffer tidak ditutup, hanya window saja</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">o</span>
+                    </div>
+                    <div class="shortcut-desc">Close all other windows (only)</div>
+                    <div class="shortcut-example">Menutup semua window kecuali yang aktif</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">o</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua window lain ditutup</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Sisa window yang sedang aktif saja</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">=</span>
+                    </div>
+                    <div class="shortcut-desc">Make all windows equal size</div>
+                    <div class="shortcut-example">Membuat semua window ukurannya sama</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">=</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua window di-resize sama rata</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">+</span>
+                    </div>
+                    <div class="shortcut-desc">Increase window height</div>
+                    <div class="shortcut-example">Menambah tinggi window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">+</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window menjadi lebih tinggi</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">5<span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">+</span> untuk tambah 5 baris</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">-</span>
+                    </div>
+                    <div class="shortcut-desc">Decrease window height</div>
+                    <div class="shortcut-example">Mengurangi tinggi window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">-</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window menjadi lebih pendek</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">&gt;</span>
+                    </div>
+                    <div class="shortcut-desc">Increase window width</div>
+                    <div class="shortcut-example">Menambah lebar window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">&gt;</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window menjadi lebih lebar</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">&lt;</span>
+                    </div>
+                    <div class="shortcut-desc">Decrease window width</div>
+                    <div class="shortcut-example">Mengurangi lebar window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">&lt;</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window menjadi lebih sempit</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">_</span>
+                    </div>
+                    <div class="shortcut-desc">Maximize window height</div>
+                    <div class="shortcut-example">Maksimalkan tinggi window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">_</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window memenuhi tinggi maksimum</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key modifier">Ctrl</span>
+                        <span class="key-joiner">+</span>
+                        <span class="key">w</span>
+                        <span class="key">|</span>
+                    </div>
+                    <div class="shortcut-desc">Maximize window width</div>
+                    <div class="shortcut-example">Maksimalkan lebar window</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">|</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Window memenuhi lebar maksimum</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:tabnew</span>
+                        <span class="key cmd">:tabe</span>
+                    </div>
+                    <div class="shortcut-desc">Open new tab</div>
+                    <div class="shortcut-example">Membuka tab baru</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:tabnew</span> atau <span class="key cmd">:tabe filename</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tab baru dibuka di atas</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Setiap tab punya set window sendiri</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:tabn</span>
+                        <span class="key cmd">:tabnext</span>
+                    </div>
+                    <div class="shortcut-desc">Next tab</div>
+                    <div class="shortcut-example">Pindah ke tab berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:tabn</span> untuk next tab</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Atau <span class="key">gt</span> dari Normal Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:tabp</span>
+                        <span class="key cmd">:tabprevious</span>
+                    </div>
+                    <div class="shortcut-desc">Previous tab</div>
+                    <div class="shortcut-example">Pindah ke tab sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:tabp</span> untuk previous tab</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Atau <span class="key">g</span><span class="key shift">T</span> dari Normal Mode</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">t</span>
+                    </div>
+                    <div class="shortcut-desc">Go to next tab</div>
+                    <div class="shortcut-example">Pindah ke tab berikutnya (Normal Mode)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">g</span><span class="key">t</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="key">5</span><span class="key">g</span><span class="key">t</span> untuk ke tab ke-5</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key shift">T</span>
+                    </div>
+                    <div class="shortcut-desc">Go to previous tab</div>
+                    <div class="shortcut-example">Pindah ke tab sebelumnya (Normal Mode)</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Dari Normal Mode, tekan <span class="key">g</span><span class="key shift">T</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Berpindah ke tab sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:tabc</span>
+                        <span class="key cmd">:tabclose</span>
+                    </div>
+                    <div class="shortcut-desc">Close current tab</div>
+                    <div class="shortcut-example">Menutup tab saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:tabc</span> atau <span class="key cmd">:tabclose</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tab saat ini ditutup</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:tabo</span>
+                        <span class="key cmd">:tabonly</span>
+                    </div>
+                    <div class="shortcut-desc">Close all other tabs</div>
+                    <div class="shortcut-example">Menutup semua tab kecuali yang aktif</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:tabo</span> atau <span class="key cmd">:tabonly</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Hanya tab saat ini yang tersisa</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="search.html" class="page-link prev">Search & Replace</a>
+            <a href="macros.html" class="page-link next">Macros & Registers</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

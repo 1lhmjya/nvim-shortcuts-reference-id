@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quick Reference Neovim - Tabel ringkasan shortcut yang paling sering digunakan.">
+    <title>Quick Reference - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn active">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Quick Reference</span>
+        </div>
+
+        <section id="quick-ref">
+            <div class="mode-header">
+                <h2>⚡ Quick Reference - Most Used Shortcuts</h2>
+                <p>Ringkasan shortcut yang paling sering digunakan</p>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🎯 Mode Switching</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">i</span></div>
+                        <div class="shortcut-desc">Insert mode (before cursor)</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">a</span></div>
+                        <div class="shortcut-desc">Append mode (after cursor)</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key enter">Esc</span></div>
+                        <div class="shortcut-desc">Back to Normal mode</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">:</span></div>
+                        <div class="shortcut-desc">Command mode</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">💾 File Operations</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:w</span></div>
+                        <div class="shortcut-desc">Save file</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:q</span></div>
+                        <div class="shortcut-desc">Quit</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:wq</span></div>
+                        <div class="shortcut-desc">Save and quit</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:q!</span></div>
+                        <div class="shortcut-desc">Force quit (no save)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🧭 Basic Navigation</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">h</span> <span class="key">j</span> <span class="key">k</span> <span class="key">l</span></div>
+                        <div class="shortcut-desc">Left, Down, Up, Right</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">w</span></div>
+                        <div class="shortcut-desc">Next word</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">b</span></div>
+                        <div class="shortcut-desc">Previous word</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">0</span></div>
+                        <div class="shortcut-desc">Start of line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">$</span></div>
+                        <div class="shortcut-desc">End of line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">g</span><span class="key">g</span></div>
+                        <div class="shortcut-desc">First line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key shift">G</span></div>
+                        <div class="shortcut-desc">Last line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">:</span><span class="key cmd">number</span></div>
+                        <div class="shortcut-desc">Go to line number</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">✏️ Editing</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">x</span></div>
+                        <div class="shortcut-desc">Delete character</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">d</span><span class="key">d</span></div>
+                        <div class="shortcut-desc">Delete line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">y</span><span class="key">y</span></div>
+                        <div class="shortcut-desc">Copy (yank) line</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">p</span></div>
+                        <div class="shortcut-desc">Paste after</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key shift">P</span></div>
+                        <div class="shortcut-desc">Paste before</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">u</span></div>
+                        <div class="shortcut-desc">Undo</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">r</span></div>
+                        <div class="shortcut-desc">Redo</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">.</span></div>
+                        <div class="shortcut-desc">Repeat last action</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🎨 Visual Mode</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">v</span></div>
+                        <div class="shortcut-desc">Visual character mode</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key shift">V</span></div>
+                        <div class="shortcut-desc">Visual line mode</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">v</span></div>
+                        <div class="shortcut-desc">Visual block mode</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">&gt;</span></div>
+                        <div class="shortcut-desc">Indent selection</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">&lt;</span></div>
+                        <div class="shortcut-desc">Unindent selection</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🔍 Search</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">/</span></div>
+                        <div class="shortcut-desc">Search forward</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">?</span></div>
+                        <div class="shortcut-desc">Search backward</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">n</span></div>
+                        <div class="shortcut-desc">Next result</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key shift">N</span></div>
+                        <div class="shortcut-desc">Previous result</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">*</span></div>
+                        <div class="shortcut-desc">Search word under cursor</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:%s/old/new/g</span></div>
+                        <div class="shortcut-desc">Replace all in file</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">🪟 Windows</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:sp</span></div>
+                        <div class="shortcut-desc">Split horizontal</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key cmd">:vsp</span></div>
+                        <div class="shortcut-desc">Split vertical</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">w</span></div>
+                        <div class="shortcut-desc">Next window</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key modifier">Ctrl</span><span class="key-joiner">+</span><span class="key">w</span> <span class="key">q</span></div>
+                        <div class="shortcut-desc">Close window</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access" style="margin-bottom: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">📼 Macros</h3>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">q</span><span class="key">letter</span></div>
+                        <div class="shortcut-desc">Start recording</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">q</span></div>
+                        <div class="shortcut-desc">Stop recording</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">@</span><span class="key">letter</span></div>
+                        <div class="shortcut-desc">Play macro</div>
+                    </div>
+                    <div class="shortcut-card">
+                        <div class="shortcut-key"><span class="key">@</span><span class="key">@</span></div>
+                        <div class="shortcut-desc">Replay last macro</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-table-container" style="margin-top: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 20px;">📊 Complete Quick Table</h3>
+                <table class="quick-table">
+                    <thead>
+                        <tr>
+                            <th>Key</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="key qt-key">i</span></td><td class="qt-desc">Insert mode</td><td>Mode</td></tr>
+                        <tr><td><span class="key qt-key">Esc</span></td><td class="qt-desc">Normal mode</td><td>Mode</td></tr>
+                        <tr><td><span class="key qt-key">:w</span></td><td class="qt-desc">Save file</td><td>File</td></tr>
+                        <tr><td><span class="key qt-key">:q</span></td><td class="qt-desc">Quit</td><td>File</td></tr>
+                        <tr><td><span class="key qt-key">h/j/k/l</span></td><td class="qt-desc">Navigate</td><td>Nav</td></tr>
+                        <tr><td><span class="key qt-key">w</span></td><td class="qt-desc">Next word</td><td>Nav</td></tr>
+                        <tr><td><span class="key qt-key">b</span></td><td class="qt-desc">Previous word</td><td>Nav</td></tr>
+                        <tr><td><span class="key qt-key">gg</span></td><td class="qt-desc">First line</td><td>Nav</td></tr>
+                        <tr><td><span class="key qt-key">G</span></td><td class="qt-desc">Last line</td><td>Nav</td></tr>
+                        <tr><td><span class="key qt-key">dd</span></td><td class="qt-desc">Delete line</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">yy</span></td><td class="qt-desc">Copy line</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">p</span></td><td class="qt-desc">Paste</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">u</span></td><td class="qt-desc">Undo</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">Ctrl+r</span></td><td class="qt-desc">Redo</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">.</span></td><td class="qt-desc">Repeat</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">/</span></td><td class="qt-desc">Search</td><td>Search</td></tr>
+                        <tr><td><span class="key qt-key">n</span></td><td class="qt-desc">Next result</td><td>Search</td></tr>
+                        <tr><td><span class="key qt-key">v</span></td><td class="qt-desc">Visual mode</td><td>Visual</td></tr>
+                        <tr><td><span class="key qt-key">&gt;</span></td><td class="qt-desc">Indent</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">&lt;</span></td><td class="qt-desc">Unindent</td><td>Edit</td></tr>
+                        <tr><td><span class="key qt-key">:sp</span></td><td class="qt-desc">Split horiz</td><td>Window</td></tr>
+                        <tr><td><span class="key qt-key">:vsp</span></td><td class="qt-desc">Split vert</td><td>Window</td></tr>
+                        <tr><td><span class="key qt-key">Ctrl+ww</span></td><td class="qt-desc">Next window</td><td>Window</td></tr>
+                        <tr><td><span class="key qt-key">qa</span></td><td class="qt-desc">Record macro</td><td>Macro</td></tr>
+                        <tr><td><span class="key qt-key">@a</span></td><td class="qt-desc">Play macro</td><td>Macro</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="macros.html" class="page-link prev">Macros & Registers</a>
+            <a href="index.html" class="page-link next">🏠 Beranda</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> di halaman mana pun untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

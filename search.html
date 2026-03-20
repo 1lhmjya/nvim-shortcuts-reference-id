@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search & Replace Neovim - Pencarian dan penggantian teks dengan regex support.">
+    <title>Search & Replace - Neovim Reference</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="index.html">Neovim Reference</a></h1>
+            <p>Referensi lengkap dengan penjelasan detail dan contoh penggunaan</p>
+            <input type="text" class="search-box" id="searchBox" placeholder="Cari shortcut... (Tekan / untuk fokus)">
+        </header>
+
+        <nav class="mode-nav">
+            <a href="basics.html" class="mode-btn">📘 Dasar</a>
+            <a href="normal.html" class="mode-btn">Normal</a>
+            <a href="insert.html" class="mode-btn">Insert</a>
+            <a href="visual.html" class="mode-btn">Visual</a>
+            <a href="command.html" class="mode-btn">Command</a>
+            <a href="navigation.html" class="mode-btn">Navigasi</a>
+            <a href="editing.html" class="mode-btn">Editing</a>
+            <a href="files.html" class="mode-btn">Files</a>
+            <a href="search.html" class="mode-btn active">Search</a>
+            <a href="windows.html" class="mode-btn">Window</a>
+            <a href="macros.html" class="mode-btn">Macro</a>
+            <a href="quick-ref.html" class="mode-btn">⚡ Quick</a>
+        </nav>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Beranda</a>
+            <span class="sep">›</span>
+            <span class="current">Search & Replace</span>
+        </div>
+
+        <section id="search">
+            <div class="mode-header">
+                <h2>Search & Replace <span class="mode-indicator mode-normal">NORMAL</span></h2>
+                <p>Pencarian dan penggantian teks dengan regex support</p>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">/</span>
+                        <span class="key">pattern</span>
+                    </div>
+                    <div class="shortcut-desc">Search forward</div>
+                    <div class="shortcut-example">Mencari teks ke arah bawah/file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">/</span> lalu ketik pattern</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan Enter untuk cari</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key">n</span> untuk hasil berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="key shift">N</span> untuk hasil sebelumnya</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">?</span>
+                        <span class="key">pattern</span>
+                    </div>
+                    <div class="shortcut-desc">Search backward</div>
+                    <div class="shortcut-example">Mencari teks ke arah atas/file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tekan <span class="key">?</span> lalu ketik pattern</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan Enter untuk cari ke belakang</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key shift">N</span> untuk hasil berikutnya (ke atas)</span></div>
+                        <div class="usage-step"><span class="step-num">4</span><span class="key">n</span> untuk hasil sebelumnya (ke bawah)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">n</span>
+                    </div>
+                    <div class="shortcut-desc">Next search result</div>
+                    <div class="shortcut-example">Lompat ke hasil pencarian berikutnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah melakukan pencarian dengan / atau ?</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">n</span> untuk ke hasil berikutnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Arahg mengikuti pencarian awal (/ = bawah, ? = atas)</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key shift">N</span>
+                    </div>
+                    <div class="shortcut-desc">Previous search result</div>
+                    <div class="shortcut-example">Lompat ke hasil pencarian sebelumnya</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah melakukan pencarian</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key shift">N</span> untuk ke hasil sebelumnya</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Arah kebalikan dari pencarian awal</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">*</span>
+                    </div>
+                    <div class="shortcut-desc">Search forward for word under cursor</div>
+                    <div class="shortcut-example">Cari kemunculan berikutnya dari kata di cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di kata yang ingin dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">*</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mencari exact word match ke depan</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">#</span>
+                    </div>
+                    <div class="shortcut-desc">Search backward for word under cursor</div>
+                    <div class="shortcut-example">Cari kemunculan sebelumnya dari kata di cursor</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Posisikan cursor di kata yang ingin dicari</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">#</span></span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Mencari exact word match ke belakang</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">*</span>
+                    </div>
+                    <div class="shortcut-desc">Search forward (not exact word)</div>
+                    <div class="shortcut-example">Cari ke depan tanpa word boundary</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Sama seperti <span class="key">*</span> tapi tidak exact word</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Substring juga akan cocok</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">g</span>
+                        <span class="key">#</span>
+                    </div>
+                    <div class="shortcut-desc">Search backward (not exact word)</div>
+                    <div class="shortcut-example">Cari ke belakang tanpa word boundary</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Sama seperti <span class="key">#</span> tapi tidak exact word</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Substring juga akan cocok</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:s/old/new/</span>
+                    </div>
+                    <div class="shortcut-desc">Substitute on current line</div>
+                    <div class="shortcut-example">Mengganti teks di baris saat ini</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:s/foo/bar/</span> ganti pertama di baris</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:s/foo/bar/g</span> ganti semua di baris</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:s/foo/bar/gi</span> case-insensitive</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:%s/old/new/g</span>
+                    </div>
+                    <div class="shortcut-desc">Substitute in entire file</div>
+                    <div class="shortcut-example">Mengganti teks di seluruh file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:%s/foo/bar/g</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Semua "foo" diganti dengan "bar" di file</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:%s/foo/bar/gc</span> dengan konfirmasi</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:s/old/new/gc</span>
+                    </div>
+                    <div class="shortcut-desc">Substitute with confirmation</div>
+                    <div class="shortcut-example">Mengganti dengan konfirmasi per item</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Tambahkan <span class="key">c</span> flag untuk konfirmasi</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">y = yes (ganti), n = no (skip)</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">a = all (ganti semua), q = quit</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">&</span>
+                    </div>
+                    <div class="shortcut-desc">Repeat last substitute</div>
+                    <div class="shortcut-example">Mengulangi substitusi terakhir</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text">Setelah melakukan :s command</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Tekan <span class="key">&</span> untuk ulangi di baris lain</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="key">:&&</span> untuk ulangi dengan flags yang sama</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:g</span>
+                        <span class="key cmd">/pattern/cmd</span>
+                    </div>
+                    <div class="shortcut-desc">Global command</div>
+                    <div class="shortcut-example">Menjalankan command pada baris yang match pattern</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:g/foo/d</span> - hapus semua baris dengan "foo"</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:g/foo/p</span> - print semua baris dengan "foo"</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:v/foo/d</span> - hapus baris yang TIDAK ada "foo"</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:vimgrep</span>
+                        <span class="key cmd">/pattern/ **/*.ext</span>
+                    </div>
+                    <div class="shortcut-desc">Search in multiple files</div>
+                    <div class="shortcut-example">Mencari pattern di banyak file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:vimgrep /foo/ **/*.py</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Mencari "foo" di semua .py file</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Hasil masuk ke quickfix list</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key cmd">:cn</span>
+                        <span class="key cmd">:cp</span>
+                    </div>
+                    <div class="shortcut-desc">Quickfix next/previous</div>
+                    <div class="shortcut-example">Navigasi hasil pencarian multi-file</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:cn</span> untuk next result</span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text"><span class="key cmd">:cp</span> untuk previous result</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text"><span class="key cmd">:copen</span> untuk buka quickfix window</span></div>
+                    </div>
+                </div>
+
+                <div class="shortcut-card">
+                    <div class="shortcut-key">
+                        <span class="key">:noh</span>
+                    </div>
+                    <div class="shortcut-desc">No highlight (clear search highlight)</div>
+                    <div class="shortcut-example">Menghapus highlight pencarian</div>
+                    <div class="shortcut-usage"><strong>Cara Pakai:</strong><br>
+                        <div class="usage-step"><span class="step-num">1</span><span class="step-text"><span class="key cmd">:noh</span> atau <span class="key cmd">:nohlsearch</span></span></div>
+                        <div class="usage-step"><span class="step-num">2</span><span class="step-text">Highlight pencarian hilang</span></div>
+                        <div class="usage-step"><span class="step-num">3</span><span class="step-text">Pencarian masih aktif, hanya highlight saja yang dimatikan</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <a href="files.html" class="page-link prev">Files & Buffers</a>
+            <a href="windows.html" class="page-link next">Windows & Tabs</a>
+        </div>
+
+        <footer>
+            <p>💡 <strong>Tip:</strong> Tekan <span class="key">/</span> untuk fokus ke search box</p>
+            <p style="margin-top: 15px;"><a href="index.html">← Kembali ke Beranda</a></p>
+        </footer>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
